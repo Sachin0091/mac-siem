@@ -1,2 +1,2 @@
-maxminddb>=2.6
-PyYAML>=6.0
+maxminddb>=3.3.0
+PyYAML>=6.0.5

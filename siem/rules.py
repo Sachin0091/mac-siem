@@ -115,8 +115,8 @@ def compile_condition(expr: str):
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
             # allow 50*1024*1024, but not "x" * 10**9 style memory blowups
             for side in ast.walk(node):
-                if isinstance(side, ast.Name) or (isinstance(side, ast.Constant)
-                                                  and not isinstance(side.value, (int, float))):
+                if isinstance(side, (ast.Name, ast.List, ast.Tuple, ast.Set)) or (
+                        isinstance(side, ast.Constant) and not isinstance(side.value, (int, float))):
                     raise RuleError("'*' is only allowed between numbers")
         if isinstance(node, ast.Constant) and not isinstance(
                 node.value, (str, int, float, bool, type(None))):
